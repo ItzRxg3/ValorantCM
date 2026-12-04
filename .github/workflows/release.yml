@@ -1,0 +1,93 @@
+# Builds ValorantCM.exe on GitHub's runners and computes its SHA-256.
+# Push a tag that matches the app version (v1.0.0 for "version": "1.0.0" in tauri.conf.json).
+# The run keeps ValorantCM.exe, SHA256SUMS.txt and notes.md as the "ValorantCM" artifact and, for
+# public repositories, a signed build-provenance attestation (gh attestation verify ValorantCM.exe -R <owner>/<repo>).
+# The maintainer then publishes the release from that artifact, so it carries their name:
+#   gh run download <run id> -n ValorantCM -D out
+#   gh release create v1.0.0 out/ValorantCM.exe out/SHA256SUMS.txt --notes-file <notes>
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Tag matches the app version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $v = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ("v$v" -ne "${{ github.ref_name }}") { throw "Tag ${{ github.ref_name }} doesn't match app version v$v" }
+
+      - run: npm ci
+
+      - name: Checks
+        shell: pwsh
+        run: |
+          npm run check
+          node scripts/check-locales.mjs
+          cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Build
+        run: npx tauri build
+
+      - name: SHA-256
+        id: hash
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item src-tauri/target/release/ValorantCM.exe out/ValorantCM.exe
+          $h = (Get-FileHash out/ValorantCM.exe -Algorithm SHA256).Hash.ToLower()
+          Set-Content -Path out/SHA256SUMS.txt -Value "$h  ValorantCM.exe" -Encoding ascii
+          @(
+            "**SHA-256** of ``ValorantCM.exe``:",
+            "",
+            "``````",
+            $h,
+            "``````",
+            "",
+            "Check your download in PowerShell:",
+            "",
+            "``````powershell",
+            "(Get-FileHash .\ValorantCM.exe -Algorithm SHA256).Hash.ToLower()",
+            "``````",
+            "",
+            "The app shows the same hash in Settings → About and can compare it with this release."
+          ) | Set-Content -Path out/notes.md -Encoding utf8
+          "sha256=$h" >> $env:GITHUB_OUTPUT
+
+      - name: Build provenance attestation
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: out/ValorantCM.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ValorantCM
+          path: |
+            out/ValorantCM.exe
+            out/SHA256SUMS.txt
+            out/notes.md

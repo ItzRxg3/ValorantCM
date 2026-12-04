@@ -1,0 +1,3570 @@
+{
+  "version": 1,
+  "generated": "2026-12-04",
+  "conventions": {
+    "missingKey": "A key that is absent from the cloud blob / ini means the default. Write only non-default values; remove the key to reset.",
+    "defaultNull": "default null + defaultConfidence 'unknown' = default not established. Keep the key as-is if present; show '(default)' if absent.",
+    "bools": "cloud JSON stores true/false; RiotUserSettings.ini stores True/False.",
+    "floats": "32-bit floats; compare with a tolerance (e.g. 1e-4), values like 1.00051 are stored because they are not exactly default.",
+    "extraFields": "labelConfidence / optionsConfidence / keyConfidence flag uncertain row labels, option-to-value mappings and keys; dependsOn = sub-row; alsoWrite = companion gameIni keys; valueFormat = storage encoding.",
+    "store": "cloud = Ares.PlayerSettings roaming blob (mirrored in RiotUserSettings.ini); riotIni = local-only key in RiotUserSettings.ini [Settings]; gameIni:<section> = GameUserSettings.ini."
+  },
+  "tabs": [
+    {
+      "id": "general",
+      "label": "General",
+      "sections": [
+        {
+          "id": "accessibility",
+          "label": "Accessibility",
+          "settings": [
+            {
+              "key": "EAresIntSettingName::ColorBlindMode",
+              "store": "cloud",
+              "label": "Enemy Highlight Color",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Red (Default)"
+                },
+                {
+                  "value": 1,
+                  "label": "Purple (Tritanopia)"
+                },
+                {
+                  "value": 2,
+                  "label": "Yellow (Deuteranopia)"
+                },
+                {
+                  "value": 3,
+                  "label": "Yellow (Protanopia)"
+                }
+              ],
+              "evidence": "Only colour option in the 2026 Accessibility section [yexo]; no separate colorblind row exists, so this key backs it. Stored 1 on 6 accounts [ayvi][loc][valoreye] (Yellow-Deuteranopia is the usual pick), 2 once [tanishq]. 0=Red is the default (absent). 2/3 assumed from UE EColorVisionDeficiency order (Normal, Deuteranope, Protanope, Tritanope) - unverified. VERIFIED: 1 = Purple (Tritanopia), 2 = Yellow (Deuteranopia), 3 = Yellow (Protanopia); Red removes the key. Menu order Red, Purple, Yellow (Deut), Yellow (Prot). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "optionsConfidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "mouse",
+          "label": "Mouse",
+          "settings": [
+            {
+              "key": "EAresFloatSettingName::MouseSensitivity",
+              "store": "cloud",
+              "label": "Sensitivity: Aim",
+              "control": "number",
+              "min": 0.01,
+              "max": 10,
+              "step": 0.001,
+              "default": 1.0,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Seen in every real file. Range 0.01-10 per [ponkan] and slider position in [yexo]. Default 1.0 per a calculator guide and [valtrainer]; never seen stored as 1.0. Stored as f32. [ingame-ss] 2026-12-04: with the key absent the menu shows 1. VERIFIED."
+            },
+            {
+              "key": "EAresFloatSettingName::MouseSensitivityZoomed",
+              "store": "cloud",
+              "label": "Scoped Sensitivity Multiplier",
+              "control": "number",
+              "min": 0.01,
+              "max": 10,
+              "step": 0.001,
+              "default": 1.0,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 1.1 [ayvi]. [yexo] shows 1 at 10% of slider (fits 0.01-10). Default 1.0 widely cited, consistent with storage. [ingame-ss] 2026-12-04: with the key absent the menu shows 1. VERIFIED."
+            },
+            {
+              "key": "EAresFloatSettingName::MouseSensitivityADS",
+              "store": "cloud",
+              "label": "ADS Sensitivity Multiplier",
+              "control": "number",
+              "min": 0.01,
+              "max": 10,
+              "step": 0.001,
+              "default": 1.0,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key from code [prime][valtrainer][ponkan 0.01-10][hrtz: real-looking 1.00047016 stored]. Row present in 2026 menu [yexo] showing 1. [ingame-ss] 2026-12-04: with the key absent the menu shows 1. VERIFIED."
+            },
+            {
+              "key": "EAresBoolSettingName::MouseInverted",
+              "store": "cloud",
+              "label": "Invert Mouse",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in genuine key list [nova]; never seen stored. Off in [yexo]; off-by-default is standard. [ingame 2026-12-04] Switched in the VALORANT 13.11 menu: True was stored in the cloud and RiotUserSettings.ini, so this key backs the row and Off is the default."
+            }
+          ]
+        },
+        {
+          "id": "map",
+          "label": "Map",
+          "settings": [
+            {
+              "key": "EAresBoolSettingName::MinimapRotates",
+              "store": "cloud",
+              "label": "Rotate",
+              "control": "select",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": true,
+                  "label": "Rotate"
+                },
+                {
+                  "value": false,
+                  "label": "Fixed"
+                }
+              ],
+              "evidence": "Stored False [loc]; so default True = Rotate. Options from [yexo]. VERIFIED: Rotate removes the key (was False). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresBoolSettingName::MinimapFixedRotation",
+              "store": "cloud",
+              "label": "Fixed Orientation",
+              "control": "select",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": true,
+                  "label": "Always the Same"
+                },
+                {
+                  "value": false,
+                  "label": "Based On Side"
+                }
+              ],
+              "evidence": "Stored true [valoreye] so default False. Which value means which option is a GUESS: patch 0.49 added side-based orientation as the new option, so default False assumed = 'Always the Same'. VERIFIED: true = Always the Same; Based On Side removes the key (default false). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "optionsConfidence": "high",
+              "dependsOn": {
+                "key": "EAresBoolSettingName::MinimapRotates",
+                "value": false
+              }
+            },
+            {
+              "key": "EAresFloatSettingName::MinimapSize",
+              "store": "cloud",
+              "label": "Minimap Size",
+              "control": "slider",
+              "min": null,
+              "max": 1.2,
+              "step": null,
+              "default": 1.1,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 0.9/1.0005/1.1044/1.2 [loc][tanishq][ayvi]. [yexo] shows 1.2 at 100% so max 1.2; min unknown. [ingame-ss] 2026-12-04: with the key absent the menu shows 1.1. VERIFIED: default 1.1, not 1.0."
+            },
+            {
+              "key": "EAresFloatSettingName::MinimapZoom",
+              "store": "cloud",
+              "label": "Minimap Zoom",
+              "control": "slider",
+              "min": null,
+              "max": null,
+              "step": null,
+              "default": 0.9,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored exactly 1 on 3 accounts [loc], 0.888 [trn44], 0.84 [tanishq] - so 1.0 is not default. DefaultValue 0.9 (min 0.5, max 1.0) in SharedSettingsOverrides [shared, 2023, may be console/mobile]; [yexo] shows 0.9. Range on PC unverified. [ingame-ss] 2026-12-04: with the key absent the menu shows 0.9. VERIFIED."
+            },
+            {
+              "key": "EAresBoolSettingName::MinimapTranslates",
+              "store": "cloud",
+              "label": "Keep Player Centered",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False on 7 sources [ayvi][trn44][loc][tanishq]; never True. VERIFIED: Off writes False, On removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "dependsOn": {
+                "key": "EAresBoolSettingName::MinimapRotates",
+                "value": false
+              }
+            },
+            {
+              "key": "EAresBoolSettingName::EnableMinimapVisionCones",
+              "store": "cloud",
+              "label": "Minimap Vision Cones",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova]; never seen stored. [yexo] shows On; guides recommend On. VERIFIED: Off writes False, On removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresIntSettingName::MegamapCalloutVisibility",
+              "store": "cloud",
+              "label": "Show Map Region Names",
+              "control": "select",
+              "default": 2,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Never"
+                },
+                {
+                  "value": 1,
+                  "label": "Only in Buy Phase"
+                },
+                {
+                  "value": 2,
+                  "label": "Always"
+                }
+              ],
+              "evidence": "Key in [nova]. Label/options from [riotfaq] ('region names on the full map') and [yexo]. Stored int per option NOT verified - values below are a guess in the FAQ's order. VERIFIED: Never = 0, Only in Buy Phase = 1, Always removes the key (default; 2 by elimination). Menu order Never, Buy Phase, Always. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "optionsConfidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "privacy",
+          "label": "Privacy",
+          "settings": [
+            {
+              "key": "EAresBoolSettingName::IncognitoHideMatchmadePlayerNames",
+              "store": "cloud",
+              "label": "Use Generic Names for Players Outside My Party",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova]; never seen stored. Mapping by meaning (hide other matchmade players' names) to the [yexo] row. [ingame-ss] 2026-12-04: with the key absent the menu shows Off. VERIFIED. [ingame 2026-12-04] Switched in the 13.11 menu: true was stored, so this key backs the row and its default is false.",
+              "labelConfidence": "medium"
+            },
+            {
+              "key": "EAresBoolSettingName::IncognitoRejectFriendRequests",
+              "store": "cloud",
+              "label": "Auto-Reject Friend Requests",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored True [ayvi]. [ingame 2026-12-04] Switched in the 13.11 menu: true was stored, so this key backs the row and its default is false."
+            },
+            {
+              "key": "EAresBoolSettingName::IncognitoRejectPartyInvitesByDisplayName",
+              "store": "cloud",
+              "label": "Only Allow In-Game Party Requests from Friends",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored true [valoreye]. Row mapping by meaning. [ingame 2026-12-04] Switched in the 13.11 menu: true was stored, so this key backs the row and its default is false.",
+              "labelConfidence": "medium"
+            }
+          ]
+        },
+        {
+          "id": "userInterface",
+          "label": "User Interface",
+          "settings": [
+            {
+              "key": "EAresBoolSettingName::LeftHanded",
+              "store": "cloud",
+              "label": "First Person Handedness",
+              "control": "select",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": false,
+                  "label": "Right"
+                },
+                {
+                  "value": true,
+                  "label": "Left"
+                }
+              ],
+              "evidence": "Key in [nova][ponkan][open-aim test]. Right-handed is the default view. [ingame 2026-12-04] Switched in the VALORANT 13.11 menu: True was stored in the cloud and RiotUserSettings.ini, so this key backs the row and Off is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::HideUI",
+              "store": "cloud",
+              "label": "Hide User Interface In Game",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova] (listed next to observer flags Hide1P/HideCrosshair, so it may be the observer option). Row from [riotfaq][yexo]. [ingame-ss] 2026-12-04: with the key absent the menu shows Off. VERIFIED. [ingame 2026-12-04] Switching the row stored HideUI=True in RiotUserSettings.ini only, never in the cloud, and the next game start removed it: the value lasts one session, so there is nothing to transfer.",
+              "labelConfidence": "low"
+            },
+            {
+              "key": "EAresBoolSettingName::AlwaysShowInventoryWidgets",
+              "store": "cloud",
+              "label": "Always Show Inventory",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored True [ayvi]. [ingame 2026-12-04] Switched in the 13.11 menu: true was stored, so this key backs the row and its default is false."
+            },
+            {
+              "key": "EAresBoolSettingName::AllyLoadoutInfoAlwaysVisibile",
+              "store": "cloud",
+              "label": "Player Loadouts Always Visible",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova] (Riot's typo 'Visibile'). Row in [riotfaq][yexo] (Off). [ingame 2026-12-04] Switched in the VALORANT 13.11 menu: True was stored in the cloud and RiotUserSettings.ini, so this key backs the row and Off is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::MouseWheelWrapsInventory",
+              "store": "cloud",
+              "label": "Cycle to Next/Prev Weapon Wraps Inventory",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova]; [yexo] Off. [ingame-ss] 2026-12-04: with the key absent the menu shows Off. VERIFIED."
+            },
+            {
+              "key": "EAresBoolSettingName::MouseWheelIncludesLevelSlot",
+              "store": "cloud",
+              "label": "Cycle to Next/Prev Weapon Includes Spike",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova] ('Level' = Spike slot, cf. Activate_Level); [yexo] Off. [ingame-ss] 2026-12-04: with the key absent the menu shows Off. VERIFIED. [ingame 2026-12-04] Switched in the 13.11 menu: true was stored, so this key backs the row and its default is false.",
+              "labelConfidence": "medium"
+            },
+            {
+              "key": "EAresBoolSettingName::EnableInstabilityIndicators",
+              "store": "cloud",
+              "label": "Instability Indicators",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova]; [yexo] On. Default not proven. [ingame-ss] 2026-12-04: with the key absent the menu shows On. VERIFIED."
+            },
+            {
+              "key": "EAresBoolSettingName::ShowBulletTracers",
+              "store": "cloud",
+              "label": "Show Bullet Tracers",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [trn44]. [ingame 2026-12-04] Turned off in the 13.11 menu: False was stored, so this key backs the row and On is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::SpectatorCountWidgetVisible",
+              "store": "cloud",
+              "label": "Show Spectator Count",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [ayvi][trn44]. [ingame 2026-12-04] Switched off in the 13.11 menu: false was stored, so this key backs the row and its default is true."
+            },
+            {
+              "key": "EAresBoolSettingName::HideOutlinesAndFresnel",
+              "store": "cloud",
+              "label": "Hide Outlines and Fresnel",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "[ingame 2026-12-04] Turned on in the 13.11 menu (General > User Interface; the same row is under Viewing > General): stored True. [ingame-ss] Off with the key absent."
+            }
+          ]
+        },
+        {
+          "id": "contentFilter",
+          "label": "Content Filter",
+          "settings": [
+            {
+              "key": "EAresBoolSettingName::MatureContentFilter",
+              "store": "cloud",
+              "label": "Show Mature Content",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "[ingame 2026-12-04] Watcher pass: Off stored false, On removed the key. The game also writes [Internationalization.AssetGroupCultures] Mature in the account's GameUserSettings.ini by itself. [ingame-ss] On with the key absent."
+            },
+            {
+              "key": "EAresBoolSettingName::ShowCorpses",
+              "store": "cloud",
+              "label": "Show Corpses",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [ayvi][trn44][tanishq]. Parent 'Show Mature Content' row has no known key (ShowCorpsesVisual / ShowBloodVisual also exist, meaning unclear). [ingame 2026-12-04] Watcher pass: the row stores this key and ShowCorpsesVisual together: Off stored both false, On removed both. The app transfers ShowCorpsesVisual with the Interface category.",
+              "dependsOn": {
+                "key": "EAresBoolSettingName::MatureContentFilter",
+                "value": true
+              }
+            },
+            {
+              "key": "EAresBoolSettingName::ShowBlood",
+              "store": "cloud",
+              "label": "Show Blood",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [ayvi][trn44][loc][tanishq]. [ingame 2026-12-04] Watcher pass: the row stores this key and ShowBloodVisual together: Off stored both false, On removed both. The app transfers ShowBloodVisual with the Interface category.",
+              "dependsOn": {
+                "key": "EAresBoolSettingName::MatureContentFilter",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "other",
+          "label": "Other (menu row not confirmed)",
+          "settings": [
+            {
+              "key": "EAresBoolSettingName::PlayerBehavior_MuteEnemyTextChat",
+              "store": "cloud",
+              "label": "Mute Enemy Text Chat",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored true [valoreye] (2023). Not visible in the 2026 menu transcription [yexo]; label is a guess from the key.",
+              "labelConfidence": "low"
+            },
+            {
+              "key": "EAresBoolSettingName::ShowNewPlayerTips",
+              "store": "cloud",
+              "label": "Show New Player Tips",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key seen ONLY in a test fixture [prime tests.rs] (stored true). Row exists in 2026 menu [yexo] (Off). Treat key as unconfirmed. [ingame-ss] 2026-12-04: with the key absent the menu shows Off. VERIFIED. [ingame 2026-12-04] Switched in the 13.11 menu: true was stored, so this key backs the row and its default is false.",
+              "labelConfidence": "medium"
+            },
+            {
+              "key": "EAresIntSettingName::NetworkSmoothing",
+              "store": "riotIni",
+              "label": "Network Buffering",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Minimum"
+                },
+                {
+                  "value": 1,
+                  "label": "Moderate"
+                },
+                {
+                  "value": 2,
+                  "label": "Maximum"
+                }
+              ],
+              "optionsConfidence": "high",
+              "evidence": "[ingame 2026-12-04] Watcher pass: Maximum stored 2 and Moderate 1, in RiotUserSettings.ini only (never in the cloud). [ingame-ss] Minimum with the key absent, so Minimum = 0 is the default."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "label": "Controls",
+      "note": "Keybinds are actionMappings/axisMappings, see keybindDefaults (section field). Below are the non-bind rows of the Controls tab.",
+      "sections": [
+        {
+          "id": "movement",
+          "label": "Movement",
+          "settings": [
+            {
+              "key": "EAresBoolSettingName::DefaultToWalk",
+              "store": "cloud",
+              "label": "Default Movement Mode",
+              "control": "select",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": false,
+                  "label": "Run"
+                },
+                {
+                  "value": true,
+                  "label": "Walk"
+                }
+              ],
+              "evidence": "Key in [nova]; never seen stored. Run is the normal default ([yexo] Run). [ingame 2026-12-04] Switched in the VALORANT 13.11 menu: True was stored in the cloud and RiotUserSettings.ini, so this key backs the row and Off is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::ToggleWalk",
+              "store": "cloud",
+              "label": "Toggle Walk",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova]; never seen stored; [yexo] Off. [ingame 2026-12-04] Switched in the VALORANT 13.11 menu: True was stored in the cloud and RiotUserSettings.ini, so this key backs the row and Off is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::ToggleCrouch",
+              "store": "cloud",
+              "label": "Toggle Crouch",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova]; never seen stored; [yexo] Off. [ingame 2026-12-04] Switched in the VALORANT 13.11 menu: True was stored in the cloud and RiotUserSettings.ini, so this key backs the row and Off is the default."
+            }
+          ]
+        },
+        {
+          "id": "weapons",
+          "label": "Weapons",
+          "settings": [
+            {
+              "key": "EAresBoolSettingName::HoldInputForADS",
+              "store": "cloud",
+              "label": "Aim Down Sights",
+              "control": "select",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": false,
+                  "label": "Toggle"
+                },
+                {
+                  "value": true,
+                  "label": "Hold"
+                }
+              ],
+              "evidence": "Stored True [ayvi][trn44][tanishq]; console override asset sets it true [shared], so PC default is false = Toggle. [ingame 2026-12-04] Switched in the 13.11 menu: true was stored, so this key backs the row and its default is false."
+            },
+            {
+              "key": "EAresBoolSettingName::HoldInputForSniperScopes",
+              "store": "cloud",
+              "label": "Sniper Rifle Aim",
+              "control": "select",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": false,
+                  "label": "Toggle"
+                },
+                {
+                  "value": true,
+                  "label": "Hold"
+                }
+              ],
+              "evidence": "Stored True [trn44][tanishq]; console override sets true [shared]. [ingame 2026-12-04] Switched in the 13.11 menu: true was stored, so this key backs the row and its default is false."
+            },
+            {
+              "key": "EAresBoolSettingName::CycleThroughSniperZoomLevels",
+              "store": "cloud",
+              "label": "Operator Zoom",
+              "control": "select",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": true,
+                  "label": "Cycle"
+                },
+                {
+                  "value": false,
+                  "label": "Toggle"
+                }
+              ],
+              "evidence": "Stored False [ayvi][tanishq] so default True. True = Cycle (step through zoom levels) by meaning. [ingame 2026-12-04] The row is Operator Zoom (Cycle / Toggle) under Sniper Rifle Aim; picking Toggle stored False. [ingame-ss] with the key absent it shows Cycle.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresBoolSettingName::SniperToggleHoldInputCycles",
+              "store": "cloud",
+              "label": "Operator Zoom (Hold)",
+              "control": "select",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": true,
+                  "label": "Cycle"
+                },
+                {
+                  "value": false,
+                  "label": "Toggle"
+                }
+              ],
+              "evidence": "[ingame 2026-12-04] Sub-row of Operator Zoom, used while Sniper Rifle Aim is Hold. Picking Cycle stored True. [ingame-ss] Toggle with the key absent."
+            },
+            {
+              "key": "EAresBoolSettingName::AutoRescopeSniper",
+              "store": "cloud",
+              "label": "Auto Re-enter Scope",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova]; [yexo] Off. [ingame-ss] 2026-12-04: with the key absent the menu shows Off. VERIFIED. [ingame 2026-12-04] Switched in the VALORANT 13.11 menu: True was stored in the cloud and RiotUserSettings.ini, so this key backs the row and Off is the default."
+            }
+          ]
+        },
+        {
+          "id": "equipment",
+          "label": "Equipment",
+          "settings": [
+            {
+              "key": "EAresBoolSettingName::AutoEquipPrioritizeStrongest",
+              "store": "cloud",
+              "label": "Auto Equip Priority",
+              "control": "select",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": false,
+                  "label": "Most Recently Equipped"
+                },
+                {
+                  "value": true,
+                  "label": "Strongest"
+                }
+              ],
+              "evidence": "Stored true [valoreye][tanishq]. [ingame 2026-12-04] Switched in the 13.11 menu: true was stored, so this key backs the row and its default is false."
+            },
+            {
+              "key": "EAresBoolSettingName::AutoEquipSkipsMelee",
+              "store": "cloud",
+              "label": "Auto Equip Skips Melee",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored true [tanishq]. [ingame 2026-12-04] Switched in the 13.11 menu: true was stored, so this key backs the row and its default is false."
+            },
+            {
+              "key": "EAresBoolSettingName::AESWheelHoldEnabled",
+              "store": "cloud",
+              "label": "Expression Wheel Open on Hold",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "[ingame 2026-12-04] Watcher pass: Off stored false. [ingame-ss] On with the key absent."
+            },
+            {
+              "key": "EAresFloatSettingName::AESWheelHoldDelayMS",
+              "store": "cloud",
+              "label": "Expression Wheel Hold Delay (milliseconds)",
+              "control": "slider",
+              "min": 0,
+              "max": 250,
+              "step": 1,
+              "default": 130,
+              "defaultConfidence": "high",
+              "options": null,
+              "dependsOn": {
+                "key": "EAresBoolSettingName::AESWheelHoldEnabled",
+                "value": true
+              },
+              "evidence": "[ingame 2026-12-04] Watcher pass: 250 stored as a float. [ingame-ss] 130 with the key absent; [yexo] shows 130 at 52%, the same 0-250 range as the ping wheel delay."
+            }
+          ]
+        },
+        {
+          "id": "interface",
+          "label": "Interface",
+          "settings": [
+            {
+              "key": "EAresBoolSettingName::ToggleLiveDiagnostics",
+              "store": "cloud",
+              "label": "Enable Live Diagnostics",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova]; [yexo] Off. [ingame-ss] 2026-12-04: with the key absent the menu shows Off. VERIFIED."
+            }
+          ]
+        },
+        {
+          "id": "communication",
+          "label": "Communication",
+          "settings": [
+            {
+              "key": "EAresStringSettingName::PushToTalkKey",
+              "store": "cloud",
+              "label": "Party Voice Push To Talk Key",
+              "control": "text",
+              "default": "U",
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "UE key name string, not an actionMapping. Seen K/Tilde/MiddleMouseButton/ThumbMouseButton/None. Default U from memory of the game, not from a file. [ingame-ss] 2026-12-04: with the key absent the menu shows U. VERIFIED. [ingame 2026-12-04] Watcher pass: rebinding this row in 13.11 wrote the keybind VOICE_PartyPTTAction (actionMappings) and left this string as it was; the string is probably the older storage. Whether the game still reads it when the bind is absent is not known.",
+              "valueFormat": "UE FKey name"
+            },
+            {
+              "key": "EAresStringSettingName::TeamPushToTalkKey",
+              "store": "cloud",
+              "label": "Team Voice Push To Talk Key",
+              "control": "text",
+              "default": "V",
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Seen SpaceBar/T/ThumbMouseButton2. [yexo] shows V without the 'modified' mark. [ingame-ss] 2026-12-04: with the key absent the menu shows V. VERIFIED. [ingame 2026-12-04] Watcher pass: rebinding this row in 13.11 wrote the keybind VOICE_TeamPTTAction (actionMappings) and left this string as it was; the string is probably the older storage. Whether the game still reads it when the bind is absent is not known.",
+              "valueFormat": "UE FKey name"
+            },
+            {
+              "key": "EAresBoolSettingName::TacticalCalloutsInChat",
+              "store": "cloud",
+              "label": "Tactical Callouts in Chat",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored True [trn44][loc][valoreye]. [ingame 2026-12-04] Switched from On to Off in the 13.11 menu: the stored true was removed, so Off is the default."
+            },
+            {
+              "key": "EAresFloatSettingName::PingWheelHoldDelayMS",
+              "store": "cloud",
+              "label": "Ping Wheel Hold Delay (milliseconds)",
+              "control": "slider",
+              "min": 0,
+              "max": 250,
+              "step": 1,
+              "default": 130,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 100 [ayvi], 135 [tanishq]. DefaultValue 130, Min 0, Max 250 in SharedSettingsOverrides [shared]; [yexo] shows 130 at 52% (=130/250). [ingame-ss] 2026-12-04: with the key absent the menu shows 130. VERIFIED."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crosshair",
+      "label": "Crosshair",
+      "sections": [
+        {
+          "id": "profiles",
+          "label": "Crosshair Profiles",
+          "settings": [
+            {
+              "key": "EAresStringSettingName::SavedCrosshairProfileData",
+              "store": "cloud",
+              "label": "Crosshair profiles (all Crosshair tab rows)",
+              "control": "text",
+              "default": null,
+              "defaultConfidence": "unknown",
+              "options": null,
+              "evidence": "JSON string {currentProfile, profiles[{primary, aDS, sniper, bUsePrimaryCrosshairForADS, bUseAdvancedOptions, profileName...}]}. Absent = one default profile; [prime] default primary: white, outlines on 1px 0.5, no dot, inner 6/2/3 at 0.8, outer 2/2/10 at 0.35. Edited separately by the app. Legacy flat keys (Crosshair*, FadeCrosshairWithFiringError, CrosshairProfileName) are still written alongside.",
+              "valueFormat": "JSON string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "label": "Video",
+      "sections": [
+        {
+          "id": "general",
+          "label": "General",
+          "settings": [
+            {
+              "key": "FullscreenMode",
+              "store": "gameIni:/Script/ShooterGame.ShooterGameUserSettings",
+              "label": "Display Mode",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Fullscreen"
+                },
+                {
+                  "value": 1,
+                  "label": "Windowed Fullscreen"
+                },
+                {
+                  "value": 2,
+                  "label": "Windowed"
+                }
+              ],
+              "evidence": "UE EWindowMode. Also write PreferredFullscreenMode and LastConfirmedFullscreenMode to match. Default not established. [ingame 2026-12-04] After the account folder was deleted, the game wrote PreferredFullscreenMode=0 and LastConfirmedFullscreenMode=0 and no FullscreenMode line: the default is Fullscreen (0). [ingame 2026-12-04] Watcher pass: Windowed wrote 2 (LastConfirmedFullscreenMode in the PC-wide GameUserSettings.ini).",
+              "alsoWrite": [
+                "PreferredFullscreenMode",
+                "LastConfirmedFullscreenMode"
+              ]
+            },
+            {
+              "key": "ResolutionSizeX",
+              "store": "gameIni:/Script/ShooterGame.ShooterGameUserSettings",
+              "label": "Resolution (width)",
+              "control": "number",
+              "min": 640,
+              "max": null,
+              "step": 1,
+              "default": null,
+              "defaultConfidence": "unknown",
+              "options": null,
+              "evidence": "Default = desktop/native. Also LastUserConfirmedResolutionSizeX. [ingame 2026-12-04] After the account folder was deleted, the game kept the monitor's native 2560x1440: there is no fixed default.",
+              "alsoWrite": [
+                "LastUserConfirmedResolutionSizeX"
+              ]
+            },
+            {
+              "key": "ResolutionSizeY",
+              "store": "gameIni:/Script/ShooterGame.ShooterGameUserSettings",
+              "label": "Resolution (height)",
+              "control": "number",
+              "min": 480,
+              "max": null,
+              "step": 1,
+              "default": null,
+              "defaultConfidence": "unknown",
+              "options": null,
+              "evidence": "Default = desktop/native. Also LastUserConfirmedResolutionSizeY. [ingame 2026-12-04] After the account folder was deleted, the game kept the monitor's native 2560x1440: there is no fixed default.",
+              "alsoWrite": [
+                "LastUserConfirmedResolutionSizeY"
+              ]
+            },
+            {
+              "key": "bShouldLetterbox",
+              "store": "gameIni:/Script/ShooterGame.ShooterGameUserSettings",
+              "label": "Aspect Ratio Method",
+              "control": "select",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": true,
+                  "label": "Letterbox"
+                },
+                {
+                  "value": false,
+                  "label": "Fill"
+                }
+              ],
+              "evidence": "True/False written as ini text. Also bLastConfirmedShouldLetterbox. [ingame 2026-12-04] After the account folder was deleted, the game wrote bShouldLetterbox=True (and switched the PC-wide WindowsClient/GameUserSettings.ini from False to True): the default is Letterbox.",
+              "alsoWrite": [
+                "bLastConfirmedShouldLetterbox"
+              ]
+            },
+            {
+              "key": "EAresBoolSettingName::LimitFramerateOnBattery",
+              "store": "riotIni",
+              "label": "Limit FPS on Battery",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [trn44][loc x3]. VERIFIED: default True: that choice removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresFloatSettingName::MaxFramerateOnBattery",
+              "store": "riotIni",
+              "label": "Max FPS on Battery",
+              "control": "number",
+              "min": null,
+              "max": null,
+              "step": 1,
+              "default": 60,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 144 [loc]. [yexo] shows 60 (untouched?). [ingame-ss] 2026-12-04: with the key absent the menu shows 60. VERIFIED.",
+              "dependsOn": {
+                "key": "EAresBoolSettingName::LimitFramerateOnBattery",
+                "value": true
+              }
+            },
+            {
+              "key": "EAresBoolSettingName::LimitFramerateInMenu",
+              "store": "riotIni",
+              "label": "Limit FPS in Menus",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [trn44][loc]. VERIFIED: default True: that choice removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresFloatSettingName::MaxFramerateInMenu",
+              "store": "riotIni",
+              "label": "Max FPS in Menus",
+              "control": "number",
+              "min": null,
+              "max": null,
+              "step": 1,
+              "default": 144.0,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 240 [loc]. [yexo] shows 144 (may be user-set to monitor Hz). [ingame-ss] 2026-12-04: with the key absent the menu shows 144 on a 239 Hz monitor, so it is a fixed default, not the refresh rate. VERIFIED.",
+              "dependsOn": {
+                "key": "EAresBoolSettingName::LimitFramerateInMenu",
+                "value": true
+              }
+            },
+            {
+              "key": "EAresBoolSettingName::LimitFramerateInBackground",
+              "store": "riotIni",
+              "label": "Limit FPS in Background",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [trn44][loc x2]. VERIFIED: with the key absent the Max FPS in Background row is enabled, so the limit is On (screenshot). Clicking On/Off here did not register, so the stored value for Off is from [loc] (False). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresFloatSettingName::MaxFramerateInBackground",
+              "store": "riotIni",
+              "label": "Max FPS in Background",
+              "control": "number",
+              "min": null,
+              "max": null,
+              "step": 1,
+              "default": 30,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 240 [loc]. [yexo] shows 30; guides commonly say 30. [ingame-ss] 2026-12-04: with the key absent the menu shows 30. VERIFIED.",
+              "dependsOn": {
+                "key": "EAresBoolSettingName::LimitFramerateInBackground",
+                "value": true
+              }
+            },
+            {
+              "key": "EAresBoolSettingName::LimitFramerateAlways",
+              "store": "riotIni",
+              "label": "Limit Framerate Always",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored True [loc x3]. Label per [yexo] 2026; [dignitas] wrote 'Limit FPS Always'. VERIFIED: default False: that choice removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresFloatSettingName::MaxFramerateAlways",
+              "store": "riotIni",
+              "label": "Max FPS Always",
+              "control": "number",
+              "min": null,
+              "max": null,
+              "step": 1,
+              "default": 60,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 400/500 [loc]. [yexo] shows 60 while the limit is off (likely untouched). [ingame-ss] 2026-12-04: with the key absent the menu shows 60. VERIFIED.",
+              "dependsOn": {
+                "key": "EAresBoolSettingName::LimitFramerateAlways",
+                "value": true
+              }
+            },
+            {
+              "key": "EAresIntSettingName::NvidiaReflexLowLatencySetting",
+              "store": "riotIni",
+              "label": "NVIDIA Reflex Low Latency",
+              "control": "select",
+              "default": 1,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Off"
+                },
+                {
+                  "value": 1,
+                  "label": "On"
+                },
+                {
+                  "value": 2,
+                  "label": "On + Boost"
+                }
+              ],
+              "evidence": "Stored 2 on 4 files [trn44][loc]; optimizers write 0/1/2 for Off/On/On+Boost [opt][ima]. Default On only per [ima] (treats absent as On) and [yexo] showing On. Row only appears on NVIDIA GPUs. VERIFIED: Off = 0, On removes the key, On + Boost = 2. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "optionsConfidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "graphicsQuality",
+          "label": "Graphics Quality",
+          "settings": [
+            {
+              "key": "EAresBoolSettingName::MultithreadedRenderingEnabled",
+              "store": "riotIni",
+              "label": "Multithreaded Rendering",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Off stores False in RiotUserSettings.ini only (not in the cloud blob); the ini is written when the game closes, which is why an earlier read during the session saw nothing. VERIFIED: default True (absent = On on every account here). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back after the game was closed]"
+            },
+            {
+              "key": "EAresIntSettingName::MaterialQuality",
+              "store": "riotIni",
+              "label": "Material Quality",
+              "control": "select",
+              "default": 1,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Low"
+                },
+                {
+                  "value": 2,
+                  "label": "Med"
+                },
+                {
+                  "value": 1,
+                  "label": "High"
+                }
+              ],
+              "evidence": "Stored 0 [trn44][loc x3]. Absent treated as High by [ima]. Med stored value unsure: [ima] writes 2 for Med (others assume 1). VERIFIED: Low = 0, Med = 2, High removes the key; 1 shows as High (UE EMaterialQualityLevel: Low 0, High 1, Medium 2). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::TextureQuality",
+              "store": "riotIni",
+              "label": "Texture Quality",
+              "control": "select",
+              "default": 2,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Low"
+                },
+                {
+                  "value": 1,
+                  "label": "Med"
+                },
+                {
+                  "value": 2,
+                  "label": "High"
+                }
+              ],
+              "evidence": "Stored 0 [trn44][loc x3]. The one local account without this key has sg.TextureQuality=2 while the =0 accounts have sg.TextureQuality=0, so absent = High (2). VERIFIED: Low = 0, Med = 1, High removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::DetailQuality",
+              "store": "riotIni",
+              "label": "Detail Quality",
+              "control": "select",
+              "default": 2,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Low"
+                },
+                {
+                  "value": 1,
+                  "label": "Med"
+                },
+                {
+                  "value": 2,
+                  "label": "High"
+                }
+              ],
+              "evidence": "Stored 0 [trn44][loc x3]; 1 in a tool-made file [kockie]. Absent = High per [ima]. VERIFIED: Low = 0, Med = 1, High removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::UIQuality",
+              "store": "riotIni",
+              "label": "UI Quality",
+              "control": "select",
+              "default": 2,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Low"
+                },
+                {
+                  "value": 1,
+                  "label": "Med"
+                },
+                {
+                  "value": 2,
+                  "label": "High"
+                }
+              ],
+              "evidence": "Stored 0 [trn44]; optimizers write 0/2 [opt]. Absent = High per [ima]. VERIFIED: Low = 0, Med = 1, High removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresBoolSettingName::VignetteEnabled",
+              "store": "riotIni",
+              "label": "Vignette",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [trn44][loc x2]. VERIFIED: default True: that choice removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "bUseVSync",
+              "store": "gameIni:/Script/ShooterGame.ShooterGameUserSettings",
+              "label": "VSync",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "UE default False; always written as an ini line. [ingame 2026-12-04] After the account folder was deleted, the game wrote bUseVSync=False."
+            },
+            {
+              "key": "EAresIntSettingName::AntiAliasing",
+              "store": "riotIni",
+              "label": "Anti-Aliasing",
+              "control": "select",
+              "default": 2,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "None"
+                },
+                {
+                  "value": 1,
+                  "label": "MSAA 2x"
+                },
+                {
+                  "value": 2,
+                  "label": "MSAA 4x"
+                },
+                {
+                  "value": 4,
+                  "label": "FXAA"
+                }
+              ],
+              "evidence": "Stored 0 [trn44] so default is not None. Encoding from [valtrainer] (MSAA = 1 or 2); FXAA = 3 assumed. VERIFIED: None = 0, MSAA 2x = 1, MSAA 4x removes the key (default, 2), FXAA = 4; a stored 3 shows as None. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::AnisotropicFiltering",
+              "store": "riotIni",
+              "label": "Anisotropic Filtering",
+              "control": "select",
+              "default": 8,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 1,
+                  "label": "1x"
+                },
+                {
+                  "value": 2,
+                  "label": "2x"
+                },
+                {
+                  "value": 4,
+                  "label": "4x"
+                },
+                {
+                  "value": 8,
+                  "label": "8x"
+                },
+                {
+                  "value": 16,
+                  "label": "16x"
+                }
+              ],
+              "evidence": "Stored as the multiplier: 16 on a 2026 account [loc], optimizers write 1/4/16 [opt]. An old file has 0 [trn44] (older encoding?). Default not 16. VERIFIED: 1x/2x/4x/16x store 1/2/4/16, 8x removes the key (default 8). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresBoolSettingName::ImproveClarity",
+              "store": "riotIni",
+              "label": "Improve Clarity",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored True [trn44][loc x3]. VERIFIED: default False: that choice removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresBoolSettingName::AdaptiveSharpenEnabled",
+              "store": "riotIni",
+              "label": "Experimental Sharpening",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "VERIFIED: On writes True, Off removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresIntSettingName::BloomQuality",
+              "store": "riotIni",
+              "label": "Bloom",
+              "control": "select",
+              "default": 1,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Off"
+                },
+                {
+                  "value": 1,
+                  "label": "On"
+                }
+              ],
+              "evidence": "Stored 0 [trn44] (Bloom off) so default is not 0, i.e. On. Menu is an On/Off row [yexo]; VERIFIED: Off = 0, On removes the key; a stored 1 shows as On. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini] Rechecked 2026-12-04: Off stores 0 again. On is never stored (the editor removes the key for On, as the game does), so the number the game would write for On does not matter.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresBoolSettingName::DisableDistortion",
+              "store": "riotIni",
+              "label": "Distortion",
+              "control": "select",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": false,
+                  "label": "On"
+                },
+                {
+                  "value": true,
+                  "label": "Off"
+                }
+              ],
+              "evidence": "INVERTED key. Stored True [trn44][loc x2] = Distortion Off; default False = Distortion On. VERIFIED: default False: that choice removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresBoolSettingName::ShadowsEnabled",
+              "store": "riotIni",
+              "label": "Cast Shadows",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [trn44]. VERIFIED: default True: that choice removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            }
+          ]
+        },
+        {
+          "id": "stats",
+          "label": "Stats",
+          "settings": [
+            {
+              "key": "EAresIntSettingName::PlayerPerfPreset",
+              "store": "cloud",
+              "label": "Selected Preset",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "None"
+                },
+                {
+                  "value": 1,
+                  "label": "General"
+                },
+                {
+                  "value": 2,
+                  "label": "Input"
+                },
+                {
+                  "value": 3,
+                  "label": "Input Detailed"
+                },
+                {
+                  "value": 4,
+                  "label": "Performance"
+                },
+                {
+                  "value": 5,
+                  "label": "Performance Detailed"
+                },
+                {
+                  "value": 6,
+                  "label": "Network"
+                },
+                {
+                  "value": 7,
+                  "label": "Network Detailed"
+                }
+              ],
+              "evidence": "[ingame 2026-12-04] VALORANT 13.11: picking Performance stored EAresIntSettingName::PlayerPerfPreset=4 in the cloud and RiotUserSettings.ini, and the stat rows of the preset (frame rate and server frame rate = 1). Performance is the 5th entry of the menu list None, General, Input, Input Detailed, Performance, Performance Detailed, Network, Network Detailed, so the value is the list index. Absent = None [ingame-ss]. The old string key PlayerPerfPresetType ('Performance' [shidqi], 'Performance Detailed' [ayvi]) is no longer written. [ingame 2026-12-04] Network Detailed (8th entry) stored 7, with its rows (incoming/outgoing packet loss and network jitter = 1). Two presets stored their menu index, so the index rule holds for the list. [ingame 2026-12-04] Watcher pass: General stored 1 (with Client FPS and Packet Loss at Text Only), Input 2, Input Detailed 3, Performance Detailed 5, Network 6: every entry stores its index in the list.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfPresetInfo",
+              "store": "cloud",
+              "label": "Stats Info Visibility Level",
+              "control": "select",
+              "default": 1,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "None"
+                },
+                {
+                  "value": 1,
+                  "label": "Show Text"
+                },
+                {
+                  "value": 2,
+                  "label": "Show Graph"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Seen 1 [shidqi] and 3 [ayvi], so default is 0 or 2. Labels from [yexo]; same 0-3 order assumed. [ingame-ss] 2026-12-04: with the key absent the menu shows Show Text (the row is disabled while the preset is None). Conflicts with the stored 1 in [shidqi]; kept as a hint. [ingame 2026-12-04] Default proven by the drop test: 1 was written into the cloud, then one setting was changed in game; on that save the game removed exactly the keys equal to their defaults (a known default, OverallVolume = 1, was removed as the control; every other key stayed). Picking None in the 13.11 menu stored 0. With 0 = None and 1 = Show Text (the default) fixed, Show Graph and Show Both follow the menu order as 2 and 3. [ingame 2026-12-04] Watcher pass: Show Graph stored 2 and Show Both 3.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowFrameRate",
+              "store": "cloud",
+              "label": "Client FPS",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Stored 1 x8, 3 x1. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud]",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowServerFrameRate",
+              "store": "cloud",
+              "label": "Server Tick Rate",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Stored 3 [ayvi]. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud]",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowFrameTime",
+              "store": "cloud",
+              "label": "Total Frame Time",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Stored 1/3 [trn44][ayvi]. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 1 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowIdleFrameTime",
+              "store": "cloud",
+              "label": "Idle Time",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Key in [nova]; label by name. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 2 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowCPUFrameTime",
+              "store": "cloud",
+              "label": "CPU (Game) Time",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Key in [nova]; older menus called it CPU Frame Time; row mapping by name. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 3 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowGPUFrameTime",
+              "store": "cloud",
+              "label": "CPU (Render) Time",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Key in [nova]; older menus called it GPU Frame Time. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 4 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowRHIFrameTime",
+              "store": "cloud",
+              "label": "CPU (RHI) Time",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Key in [nova]; label by name. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 5 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowGpuRenderFrameTime",
+              "store": "cloud",
+              "label": "GPU Render Time",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "optionsConfidence": "high",
+              "evidence": "[ingame-ss] Hide with the key absent. [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 6 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order."
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowUsedPhysicalMemory",
+              "store": "cloud",
+              "label": "Used Physical Memory",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Stored 3 [ayvi]. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 7 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowRenderWait",
+              "store": "cloud",
+              "label": "CPU Wait GPU Time",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "optionsConfidence": "high",
+              "evidence": "[ingame-ss] Hide with the key absent. [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 8 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order."
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowAvailablePhysicalMemory",
+              "store": "cloud",
+              "label": "Available Physical Memory",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Stored 1 [shidqi]. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 9 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowInputLatencyCpu",
+              "store": "cloud",
+              "label": "Game Latency (CPU)",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Stored 3 [valoreye]; row mapping by name. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 10 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowInputLatencyGpu",
+              "store": "cloud",
+              "label": "Render Latency (GPU)",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "optionsConfidence": "high",
+              "evidence": "[ingame-ss] Hide with the key absent. [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 11 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order."
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowRHIPresentTime",
+              "store": "cloud",
+              "label": "Present Latency (CPU)",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Key in [valoutils] enum list; mapping to this row is a guess (could be 'CPU Wait GPU Time'). Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 12 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowInputLatencyCpuPlusGpu",
+              "store": "cloud",
+              "label": "Game to Render Latency (CPU+GPU)",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Stored 1 [trn44]; row mapping by name. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 13 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowEndToEndLatency",
+              "store": "cloud",
+              "label": "Network RTT + Processing Delays",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Stored 1 [shidqi]; mapping by name, low. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 14 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowNetworkRtt",
+              "store": "cloud",
+              "label": "Network RTT",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Stored 1/3 [loc][valoreye]. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 15 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowNetworkJitter",
+              "store": "cloud",
+              "label": "Network RTT Jitter",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Stored 1 [loc]. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 16 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowPacketLossPercentage",
+              "store": "cloud",
+              "label": "Packet Loss",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Stored 1 x5, 3 x1. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 17 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowIncomingPacketLossPercentage",
+              "store": "cloud",
+              "label": "Incoming Packet Loss",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Key in [nova]. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 18 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowOutgoingPacketLossPercentage",
+              "store": "cloud",
+              "label": "Outgoing Packet Loss",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Key in [nova]. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 19 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowPacketsLostTotal",
+              "store": "cloud",
+              "label": "Packets Lost (Total)",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Stored 1 [tanishq]. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 20 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowPacketsReceived",
+              "store": "cloud",
+              "label": "Packets Receive Rate",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Key in [nova]; row mapping by name. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 21 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowPacketsSent",
+              "store": "cloud",
+              "label": "Packets Send Rate",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Key in [nova]; row mapping by name. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 22 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowUploadedData",
+              "store": "cloud",
+              "label": "Uploaded Data",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Key in [nova]. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 23 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowOutgoingPacketSize",
+              "store": "cloud",
+              "label": "Out Packet Size",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Key in [nova]. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 24 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order.",
+              "optionsConfidence": "high"
+            },
+            {
+              "key": "EAresIntSettingName::PlayerPerfShowFiringErrors",
+              "store": "cloud",
+              "label": "Shooting Error",
+              "control": "select",
+              "default": 0,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": 0,
+                  "label": "Hide"
+                },
+                {
+                  "value": 1,
+                  "label": "Text Only"
+                },
+                {
+                  "value": 2,
+                  "label": "Graph Only"
+                },
+                {
+                  "value": 3,
+                  "label": "Show Both"
+                }
+              ],
+              "evidence": "Stored 2 x5 [loc][tanishq], 3 [valoreye]. Row is under 'Gameplay Stats' [yexo]. Stored int: 0 Hide, 1 Text Only, 2 Graph Only, 3 Show Both (menu order; 1 = FPS text on 8 accounts). Values 1-3 seen stored, never 0, so 0 = default. VERIFIED: Show Both = 3 (Client FPS), Graph Only = 2 (Server Tick Rate). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from the cloud] [ingame 2026-12-04] Watcher pass: switched to Graph Only as row 25 below Client FPS and Server Tick Rate, one at a time, and only this key changed (to 2): row label and key match the 13.11 menu order. Show Both stored 3.",
+              "optionsConfidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "label": "Audio",
+      "note": "Music sliders sit inside the Sounds sub-tab in the current menu; the third sub-tab is Voice-Over.",
+      "sections": [
+        {
+          "id": "sounds",
+          "label": "Sounds",
+          "settings": [
+            {
+              "key": "EAresFloatSettingName::OverallVolume",
+              "store": "cloud",
+              "label": "Main Volume",
+              "control": "slider",
+              "min": 0,
+              "max": 1,
+              "step": 0.01,
+              "default": 1.0,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "6 stored values, all below 1 [ayvi][trn44][loc]. 100% = absent per [ima]. [ingame-ss] 2026-12-04: with the key absent the menu shows 100%. VERIFIED.",
+              "valueFormat": "float 0-1 (menu shows 0-100%)"
+            },
+            {
+              "key": "EAresFloatSettingName::SoundEffectsVolume",
+              "store": "cloud",
+              "label": "Sound Effects",
+              "control": "slider",
+              "min": 0,
+              "max": 1,
+              "step": 0.01,
+              "default": 1.0,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 0.38-0.79 x6. 100% = absent per [ima]. [ingame-ss] 2026-12-04: with the key absent the menu shows 100%. VERIFIED.",
+              "valueFormat": "float 0-1 (menu shows 0-100%)"
+            },
+            {
+              "key": "EAresFloatSettingName::VoiceOverVolume",
+              "store": "cloud",
+              "label": "Voice-Over",
+              "control": "slider",
+              "min": 0,
+              "max": 1,
+              "step": 0.01,
+              "default": 1.0,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 0.28-0.72 x3. 100% = absent per [ima]. VERIFIED: absent = 100%. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "valueFormat": "float 0-1 (menu shows 0-100%)"
+            },
+            {
+              "key": "EAresFloatSettingName::PlankPreviewVolume",
+              "store": "cloud",
+              "label": "Agent ID Preview",
+              "control": "slider",
+              "default": 1.0,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "VERIFIED: the Agent ID Preview slider; absent = 100%. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "min": 0,
+              "max": 1,
+              "step": 0.01,
+              "valueFormat": "float 0-1 (menu shows 0-100%)"
+            },
+            {
+              "key": "EAresFloatSettingName::VideoVolume",
+              "store": "cloud",
+              "label": "Store Video",
+              "control": "slider",
+              "min": 0,
+              "max": 1,
+              "step": 0.01,
+              "default": 1.0,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 0/0.44/0.53 [trn44][loc][valoreye]; so default is not 0. 1.0 only per [ima]. [ingame-ss] 2026-12-04: with the key absent the menu shows 100%. VERIFIED.",
+              "valueFormat": "float 0-1 (menu shows 0-100%)"
+            },
+            {
+              "key": "EAresFloatSettingName::AllMusicOverallVolume",
+              "store": "cloud",
+              "label": "All Music",
+              "control": "slider",
+              "min": 0,
+              "max": 1,
+              "step": 0.01,
+              "default": 1.0,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 0-0.88 x7, never 1. 1.0 only per [ima]. [ingame-ss] 2026-12-04: with the key absent the menu shows 100%. VERIFIED.",
+              "valueFormat": "float 0-1 (menu shows 0-100%)"
+            },
+            {
+              "key": "EAresFloatSettingName::MenuAndLobbyMusicVolume",
+              "store": "cloud",
+              "label": "Menu And Lobby Music",
+              "control": "slider",
+              "min": 0,
+              "max": 1,
+              "step": 0.01,
+              "default": 0.8,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored exactly 1 [tanishq JSON], 1.000000 [ayvi], 0.5, 0.34, 0 - so default is NOT 1.0 or 0.5. [ima] also special-cases it as not-100%. VERIFIED: with the key absent the slider sits at 0.80 (measured on screen). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini] [ingame 2026-12-04] Default proven by the drop test: 0.8 was written into the cloud, then one setting was changed in game; on that save the game removed exactly the keys equal to their defaults (a known default, OverallVolume = 1, was removed as the control; every other key stayed).",
+              "valueFormat": "float 0-1 (menu shows 0-100%)",
+              "dependsOn": {
+                "key": "EAresFloatSettingName::AllMusicOverallVolume",
+                "note": "sub-slider of All Music"
+              }
+            },
+            {
+              "key": "EAresFloatSettingName::CharacterSelectMusicVolume",
+              "store": "cloud",
+              "label": "Agent Select Music",
+              "control": "slider",
+              "min": 0,
+              "max": 1,
+              "step": 0.01,
+              "default": 0.8,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 0.99 [ayvi], 0.51-0.53 [loc], 0 - default unknown; [ima] special-cases it as not-100%. VERIFIED: with the key absent the slider sits at 0.80 (measured on screen). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini] [ingame 2026-12-04] Default proven by the drop test: 0.8 was written into the cloud, then one setting was changed in game; on that save the game removed exactly the keys equal to their defaults (a known default, OverallVolume = 1, was removed as the control; every other key stayed).",
+              "valueFormat": "float 0-1 (menu shows 0-100%)",
+              "dependsOn": {
+                "key": "EAresFloatSettingName::AllMusicOverallVolume",
+                "note": "sub-slider of All Music"
+              }
+            },
+            {
+              "key": "EAresBoolSettingName::VoipDucksMusicVolume",
+              "store": "cloud",
+              "label": "Lower Music When a Player Is Speaking",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [trn44]. Older label 'VOIP Ducks Music'. VERIFIED: Off writes False, On removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini] [ingame 2026-12-04] Switched off in the 13.11 menu: false was stored, so this key backs the row and its default is true.",
+              "labelConfidence": "medium"
+            },
+            {
+              "key": "EAresBoolSettingName::MuteMusicOnAppWindowDeactivate",
+              "store": "cloud",
+              "label": "Mute Music When Game Window Out Of Focus",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored True [ayvi][loc x3][tanishq]. VERIFIED: On writes True, Off removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresBoolSettingName::EnableHRTF",
+              "store": "cloud",
+              "label": "Simulate Surround Sound (HRTF)",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored True on 7 sources. VERIFIED: On writes True, Off removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresIntSettingName::SpeakerConfiguration",
+              "store": "cloud",
+              "label": "Speaker Configuration",
+              "control": "select",
+              "default": null,
+              "defaultConfidence": "unknown",
+              "options": [
+                {
+                  "value": 7,
+                  "label": "Auto Detect"
+                },
+                {
+                  "value": null,
+                  "label": "Stereo"
+                },
+                {
+                  "value": 5,
+                  "label": "Mono"
+                }
+              ],
+              "evidence": "VERIFIED: Auto Detect = 7, Mono = 5, Stereo removes the key (its number is unknown). Needs a game restart. Classified as interface by name. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "optionsConfidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "voiceChat",
+          "label": "Voice Chat",
+          "settings": [
+            {
+              "key": "EAresIntSettingName::VoiceVolume",
+              "store": "cloud",
+              "label": "Incoming Volume",
+              "control": "slider",
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "default": 72,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 70 x2, 100 x2, 18 - so default is not 70 or 100. VERIFIED: with the key absent the slider sits at ~72 (70 is 10 px left of it; the slider snaps to 10). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini] [ingame-ss] 2026-12-04: with the key absent the menu shows the slider at ~72% (this slider has no number), same as before. [ingame 2026-12-04] Default proven by the drop test: 72 was written into the cloud, then one setting was changed in game; on that save the game removed exactly the keys equal to their defaults (a known default, OverallVolume = 1, was removed as the control; every other key stayed).",
+              "valueFormat": "int 0-100"
+            },
+            {
+              "key": "EAresIntSettingName::MicVolume",
+              "store": "cloud",
+              "label": "Mic Volume",
+              "control": "slider",
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "default": 72,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 70 x2, 62, 67. VERIFIED: same as Incoming Volume: absent sits at ~72. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini] [ingame-ss] 2026-12-04: with the key absent the menu shows the slider at ~72% (this slider has no number), same as before. [ingame 2026-12-04] Default proven by the drop test: 72 was written into the cloud, then one setting was changed in game; on that save the game removed exactly the keys equal to their defaults (a known default, OverallVolume = 1, was removed as the control; every other key stayed).",
+              "valueFormat": "int 0-100"
+            },
+            {
+              "key": "EAresIntSettingName::MicSensitivityThreshold",
+              "store": "cloud",
+              "label": "Mic Sensitivity Threshold",
+              "control": "slider",
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "default": 43,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored 100, 65, 52, 25, 20. [yexo] shows 43 at 43%. VERIFIED: with the key absent the menu shows 43. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "valueFormat": "int 0-100"
+            },
+            {
+              "key": "EAresBoolSettingName::VoiceChatEnabled",
+              "store": "cloud",
+              "label": "Party Voice Chat",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "VERIFIED: Off writes False, On removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresBoolSettingName::CustomPartyVoiceChatEnabled",
+              "store": "cloud",
+              "label": "Party Voice During Custom Game",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored True on 5 sources. VERIFIED: Party Voice During Custom Game: On writes True, Off removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini] [ingame 2026-12-04] Switched to Off in the 13.11 menu: the stored True was removed, so Off is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::PushToTalkEnabled",
+              "store": "cloud",
+              "label": "Party Voice Activation Mode",
+              "control": "select",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": [
+                {
+                  "value": false,
+                  "label": "Automatic"
+                },
+                {
+                  "value": true,
+                  "label": "Push to Talk"
+                }
+              ],
+              "evidence": "Stored True on 8 sources, never False. VERIFIED: Push to Talk writes True, Automatic removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresBoolSettingName::TeamVoiceChatEnabled",
+              "store": "cloud",
+              "label": "Team Voice Chat",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "VERIFIED: Off writes False, On removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            }
+          ]
+        },
+        {
+          "id": "voiceOver",
+          "label": "Voice-Over",
+          "settings": [
+            {
+              "key": "EAresBoolSettingName::GameplayVoiceEnabled",
+              "store": "cloud",
+              "label": "Gameplay",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "VERIFIED: Off writes False, On removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresBoolSettingName::CharacterVoiceEnabled",
+              "store": "cloud",
+              "label": "Agent Flavor",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [trn44]. Which Voice-Over row it is (Gameplay / Agent Flavor / Tactical Callouts) is NOT known. VERIFIED: the Agent Flavor row (Off writes False). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresBoolSettingName::TacticalCalloutsEnabled",
+              "store": "cloud",
+              "label": "Tactical Callouts",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "VERIFIED: Off writes False, On removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresBoolSettingName::AutomatedTacticalCalloutsEnabled",
+              "store": "cloud",
+              "label": "Automated Tactical Callouts",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "VERIFIED: Off writes False, On removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresBoolSettingName::AnnouncerEnabled",
+              "store": "cloud",
+              "label": "Announcer",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "VERIFIED: Off writes False, On removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresBoolSettingName::MaxbotGameplayVO",
+              "store": "cloud",
+              "label": "Maxbot Gameplay VO",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [trn44]. VERIFIED: Off writes False, On removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresBoolSettingName::MaxbotFlavorVO",
+              "store": "cloud",
+              "label": "Maxbot Flavor VO",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [trn44]. VERIFIED: Off writes False, On removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresBoolSettingName::VoipDucksVOFlavor",
+              "store": "cloud",
+              "label": "VOIP Ducks Flavor VO",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored True [ayvi][loc][valoreye][tanishq]. VERIFIED: On writes True, Off removes the key. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]"
+            },
+            {
+              "key": "EAresBoolSettingName::VocalEmotesEnabled",
+              "store": "cloud",
+              "label": "Agent vocal emotes (exact row unconfirmed)",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [trn44]. Not a row of the 13.11 Voice-Over menu (Gameplay, Agent Flavor, Tactical Callouts, Automated Tactical Callouts, Announcer, Maxbot x2, VOIP Ducks). [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back from RiotUserSettings.ini]",
+              "labelConfidence": "low"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viewing",
+      "label": "Viewing",
+      "note": "Observer / replay tab of the current PC menu [yexo]. Its rows read as untouched in [yexo], which matches every stored-value check below.",
+      "sections": [
+        {
+          "id": "observerReplays",
+          "label": "General Observer & Replays",
+          "settings": [
+            {
+              "key": "EAresBoolSettingName::Hide1P",
+              "store": "cloud",
+              "label": "Hide First Person Arms (Observers Only)",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova]; [yexo] Off. [ingame 2026-12-04] Switched in the VALORANT 13.11 menu: True was stored in the cloud and RiotUserSettings.ini, so this key backs the row and Off is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::HandednessByTeam",
+              "store": "cloud",
+              "label": "Observers See Agent Handedness Based on Team",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova]; [yexo] Off. [ingame 2026-12-04] Switched in the VALORANT 13.11 menu: True was stored in the cloud and RiotUserSettings.ini, so this key backs the row and Off is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::HideSpectatedAgentPortrait",
+              "store": "cloud",
+              "label": "Hide the Spectated Agent Portrait for Observers",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova]; [yexo] Off. [ingame 2026-12-04] Switched in the VALORANT 13.11 menu: True was stored in the cloud and RiotUserSettings.ini, so this key backs the row and Off is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::ObserversSeeBlinds",
+              "store": "cloud",
+              "label": "Show Full Screen Blind for Observers",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova][valoutils]; [yexo] Off. [ingame 2026-12-04] Switched in the VALORANT 13.11 menu: True was stored in the cloud and RiotUserSettings.ini, so this key backs the row and Off is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::ShowKeybindsOnMinimap",
+              "store": "cloud",
+              "label": "Show Player Keybinds on Minimap",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored False [trn44]; [yexo] On. [ingame 2026-12-04] Switched in the 13.11 menu: False was stored, so On is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::ShowKeybindsOnMegamap",
+              "store": "cloud",
+              "label": "Show Player Keybinds on Megamap",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored true [valoreye]; [yexo] Off. [ingame 2026-12-04] Switched in the 13.11 menu: True was stored, so Off is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::FullscreenMegamap",
+              "store": "cloud",
+              "label": "Use Full Screen Megamap with Opaque Background",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova]; [yexo] Off. [ingame 2026-12-04] Switched in the VALORANT 13.11 menu: True was stored in the cloud and RiotUserSettings.ini, so this key backs the row and Off is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::TeamColorCrosshair",
+              "store": "cloud",
+              "label": "Use Team Color for Crosshair Color",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored True [loc]; [yexo] Off. VERIFIED: default False: turning it Off removed the key from the cloud and RiotUserSettings.ini. [ingame 2026-12-04: picked in the VALORANT 13.11 menu, read back after the game was closed] [ingame 2026-12-04] Switched to Off in the 13.11 menu: the stored True was removed, so Off is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::TeamColorAffectsHUD",
+              "store": "cloud",
+              "label": "Team Colors Affect HUD for Observers",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova]; [yexo] Off. [ingame 2026-12-04] Switched in the VALORANT 13.11 menu: True was stored in the cloud and RiotUserSettings.ini, so this key backs the row and Off is the default."
+            },
+            {
+              "key": "EAresFloatSettingName::ObserverRunSpeedModifier",
+              "store": "cloud",
+              "label": "Observer Free Camera Fast Speed",
+              "control": "slider",
+              "min": 0.1,
+              "max": 1.0,
+              "step": 0.01,
+              "default": 0.6,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova][valoutils]. [yexo] 0.6 at 56% and slow 0.3 at 22% fit a 0.1-1.0 range. [ingame-ss] 2026-12-04: with the key absent the menu shows 0.6. VERIFIED."
+            },
+            {
+              "key": "EAresFloatSettingName::ObserverWalkSpeedModifier",
+              "store": "cloud",
+              "label": "Observer Free Camera Slow Speed",
+              "control": "slider",
+              "min": 0.1,
+              "max": 1.0,
+              "step": 0.01,
+              "default": 0.3,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova][valoutils]. [yexo] 0.3. [ingame-ss] 2026-12-04: with the key absent the menu shows 0.3. VERIFIED."
+            },
+            {
+              "key": "EAresBoolSettingName::ObserverToggleScoreboard",
+              "store": "cloud",
+              "label": "Observer Press To Toggle Scoreboard",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [nova]; [yexo] Off. [ingame 2026-12-04] Switched in the VALORANT 13.11 menu: True was stored in the cloud and RiotUserSettings.ini, so this key backs the row and Off is the default."
+            }
+          ]
+        },
+        {
+          "id": "replayUi",
+          "label": "Replay UI (Replays Only)",
+          "settings": [
+            {
+              "key": "EAresBoolSettingName::ShowDeathMarkersOnTimeline",
+              "store": "cloud",
+              "label": "Show Lines for Kills & Deaths on Match Timeline",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "[ingame 2026-12-04] Switched in the 13.11 menu (Viewing > Replay UI): False was stored. [ingame-ss] On with the key absent."
+            },
+            {
+              "key": "EAresBoolSettingName::ShowUltimateMarkersOnTimeline",
+              "store": "cloud",
+              "label": "Show Icons for Ultimate Use on Match Timeline",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "[ingame 2026-12-04] Switched in the 13.11 menu (Viewing > Replay UI): False was stored. [ingame-ss] On with the key absent."
+            },
+            {
+              "key": "EAresBoolSettingName::ShowBookmarkMarkersOnTimeline",
+              "store": "cloud",
+              "label": "Show Bookmark Icons on Match Timeline",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "[ingame 2026-12-04] Switched in the 13.11 menu (Viewing > Replay UI): False was stored. [ingame-ss] On with the key absent."
+            },
+            {
+              "key": "EAresBoolSettingName::ShowKeyboardShortcutsOnButtons",
+              "store": "cloud",
+              "label": "Show Button Shortcuts",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Key in [valoutils]; mapping by name; [yexo] Off. [ingame-ss] 2026-12-04: with the key absent the menu shows Off. VERIFIED. [ingame 2026-12-04] Show Button Shortcuts switched in the 13.11 menu (Viewing > Replay UI): True was stored."
+            },
+            {
+              "key": "EAresBoolSettingName::SpectateDeadPlayersDuringReplayPlayback",
+              "store": "cloud",
+              "label": "Spectate Dead Players",
+              "control": "toggle",
+              "default": true,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "[ingame 2026-12-04] Switched in the 13.11 menu (Viewing > Replay UI): False was stored. [ingame-ss] On with the key absent."
+            },
+            {
+              "key": "EAresBoolSettingName::ShowFinalStatsInScoreboard",
+              "store": "cloud",
+              "label": "Show Final Match Stats in Scoreboard",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "Stored True [loc]; [yexo] Off. [ingame 2026-12-04] Switched to Off in the 13.11 menu: the stored True was removed, so Off is the default."
+            },
+            {
+              "key": "EAresBoolSettingName::AllyLoadoutInfoAlwaysVisibleInReplays",
+              "store": "cloud",
+              "label": "Player Loadouts Always Visible In Replays",
+              "control": "toggle",
+              "default": false,
+              "defaultConfidence": "high",
+              "options": null,
+              "evidence": "[ingame 2026-12-04] Switched in the 13.11 menu (Viewing > Replay UI): True was stored. [ingame-ss] Off with the key absent."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keybindDefaults": [
+    {
+      "name": "Activate_GrenadeAbility",
+      "key": "C",
+      "bindIndex": 0,
+      "label": "Use/Equip Ability: 1",
+      "section": "abilities",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action."
+    },
+    {
+      "name": "Activate_Ability1",
+      "key": "Q",
+      "bindIndex": 0,
+      "label": "Use/Equip Ability: 2",
+      "section": "abilities",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [loc] stores Ability1=None when cleared [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action."
+    },
+    {
+      "name": "Activate_Ability2",
+      "key": "E",
+      "bindIndex": 0,
+      "label": "Use/Equip Ability: 3",
+      "section": "abilities",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified; [loc] stores F as a change [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action."
+    },
+    {
+      "name": "Activate_Ultimate",
+      "key": "X",
+      "bindIndex": 0,
+      "label": "Use/Equip Ability: Ultimate",
+      "section": "abilities",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action."
+    },
+    {
+      "name": "MoveForward",
+      "key": "W",
+      "bindIndex": 0,
+      "label": "Forward",
+      "section": "movement",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; WASD standard [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action.",
+      "axis": true,
+      "scale": 1
+    },
+    {
+      "name": "MoveForward",
+      "key": "S",
+      "bindIndex": 0,
+      "label": "Back",
+      "section": "movement",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action.",
+      "axis": true,
+      "scale": -1
+    },
+    {
+      "name": "MoveRight",
+      "key": "D",
+      "bindIndex": 0,
+      "label": "Strafe Right",
+      "section": "movement",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action.",
+      "axis": true,
+      "scale": 1
+    },
+    {
+      "name": "MoveRight",
+      "key": "A",
+      "bindIndex": 0,
+      "label": "Strafe Left",
+      "section": "movement",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action.",
+      "axis": true,
+      "scale": -1
+    },
+    {
+      "name": "Walk",
+      "key": "LeftShift",
+      "bindIndex": 0,
+      "label": "Walk",
+      "section": "movement",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "Jump",
+      "key": "SpaceBar",
+      "bindIndex": 0,
+      "label": "Jump",
+      "section": "movement",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified; [loc] rebinds store Jump[1]=SpaceBar when slot 0 moves [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] Confirmed with the row's reset buttons: Mouse Wheel Down + Space Bar went to Space Bar alone."
+    },
+    {
+      "name": "Crouch",
+      "key": "LeftControl",
+      "bindIndex": 0,
+      "label": "Crouch (Hold)",
+      "section": "movement",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "MoveUp",
+      "key": "SpaceBar",
+      "bindIndex": 0,
+      "label": "Fly Up",
+      "section": "movement",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Watcher pass: rebinding Fly Up / Fly Down wrote the axis MoveUp (scale 1 / -1). [ingame-ss] and [yexo] Space Bar.",
+      "axis": true,
+      "scale": 1
+    },
+    {
+      "name": "MoveUp",
+      "key": "LeftControl",
+      "bindIndex": 0,
+      "label": "Fly Down",
+      "section": "movement",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Watcher pass: see Fly Up. [ingame-ss] and [yexo] Left Ctrl. [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action.",
+      "axis": true,
+      "scale": -1
+    },
+    {
+      "name": "Ghost",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Toggle Cheat: Ghost",
+      "section": "customGame",
+      "confidence": "high",
+      "evidence": "Conflict: [nova] 2022 has LeftAlt; [yexo] 2026 shows it unbound and unmodified. [loc] stores V / ThumbMouseButton2 as changes [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default. Confirmed with the row's reset button: V went to unbound."
+    },
+    {
+      "name": "PrimaryTrigger",
+      "key": "LeftMouseButton",
+      "bindIndex": 0,
+      "label": "Fire",
+      "section": "weapons",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action."
+    },
+    {
+      "name": "SecondaryTrigger",
+      "key": "RightMouseButton",
+      "bindIndex": 0,
+      "label": "Alternate Fire",
+      "section": "weapons",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action."
+    },
+    {
+      "name": "ToggleZoomLevel",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Toggle Zoom Level",
+      "section": "weapons",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action."
+    },
+    {
+      "name": "Reload",
+      "key": "R",
+      "bindIndex": 0,
+      "label": "Reload",
+      "section": "weapons",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action."
+    },
+    {
+      "name": "Activate_Primary",
+      "key": "One",
+      "bindIndex": 0,
+      "label": "Equip Primary Weapon",
+      "section": "equipment",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "Activate_Secondary",
+      "key": "Two",
+      "bindIndex": 0,
+      "label": "Equip Secondary Weapon",
+      "section": "equipment",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "Activate_Melee",
+      "key": "Three",
+      "bindIndex": 0,
+      "label": "Equip Melee Weapon",
+      "section": "equipment",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "Activate_Level",
+      "key": "Four",
+      "bindIndex": 0,
+      "label": "Equip Spike",
+      "section": "equipment",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list ('Level' = Spike slot) [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "NextWeapon",
+      "key": "MouseScrollUp",
+      "bindIndex": 0,
+      "label": "Cycle to Next Weapon",
+      "section": "equipment",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified; [loc] stores None as a change [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] Confirmed with the row's reset button: unbound went to Mouse Wheel Up."
+    },
+    {
+      "name": "PrevWeapon",
+      "key": "MouseScrollDown",
+      "bindIndex": 0,
+      "label": "Cycle to Previous Weapon",
+      "section": "equipment",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified; [loc] stores None as a change [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] Confirmed with the row's reset button: unbound went to Mouse Wheel Down."
+    },
+    {
+      "name": "DropEquippable",
+      "key": "G",
+      "bindIndex": 0,
+      "label": "Drop Equipped Item",
+      "section": "equipment",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "EquipLastUsed",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Equip Last Used Weapon",
+      "section": "equipment",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "Inspect",
+      "key": "Y",
+      "bindIndex": 0,
+      "label": "Inspect",
+      "section": "interaction",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list (2026 row was rebound in [yexo]) [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "UseObject",
+      "key": "F",
+      "bindIndex": 0,
+      "label": "Use Object (Hold)",
+      "section": "interaction",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified; [loc] stores E as a change [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] Confirmed with the row's reset buttons: E + Mouse Wheel Up went to F alone."
+    },
+    {
+      "name": "UseAlternateObject",
+      "key": "Four",
+      "bindIndex": 0,
+      "label": "Use Spike (Plant or Defuse)",
+      "section": "interaction",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Watcher pass: rebinding Use Spike (Plant or Defuse) wrote UseAlternateObject[0]. [ingame-ss] 4 with no binds stored ([nova] 2022 had F). [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "Spray",
+      "key": "T",
+      "bindIndex": 0,
+      "label": "Use Wheel Item",
+      "section": "interaction",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; row mapping by meaning (sprays moved into the expression wheel) [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "OpenAESWheel",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Open Expression Wheel",
+      "section": "interaction",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Unique-key pass: the row Open Expression Wheel (shown under Expression Wheel Open on Hold while that is Off) stored this action. [ingame 2026-12-05] The row's reset button left it unbound, and the cloud stored nothing for the action: no default key."
+    },
+    {
+      "name": "ShowExtendedInfo",
+      "key": "LeftAlt",
+      "bindIndex": 0,
+      "label": "Show Teammate Loadouts (Hold)",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Unique-key pass: the row Show Teammate Loadouts (Hold) stored this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "InformationalHUD",
+      "key": "N",
+      "bindIndex": 0,
+      "label": "Combat Report",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [riotfaq] default N; [loc] stores None as a change [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default. Confirmed with the row's reset button: Combat Report went from unbound to N."
+    },
+    {
+      "name": "ToggleCharacterAbilityHUD",
+      "key": "F1",
+      "bindIndex": 0,
+      "label": "Ability Description Tooltip",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ToggleShop",
+      "key": "B",
+      "bindIndex": 0,
+      "label": "Open Armory (Hold)",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ToggleMap",
+      "key": "M",
+      "bindIndex": 0,
+      "label": "Open Map (Toggle)",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "OpenMegamap",
+      "key": "CapsLock",
+      "bindIndex": 0,
+      "label": "Open Map (Hold)",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ShowScoreboard",
+      "key": "Tab",
+      "bindIndex": 0,
+      "label": "Show Scoreboard (Hold)",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ToggleMouseCursor",
+      "key": "MiddleMouseButton",
+      "bindIndex": 0,
+      "label": "Toggle Cursor",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ToggleMouseCursor",
+      "key": "Equals",
+      "bindIndex": 1,
+      "label": "Toggle Cursor",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[yexo] 2026 row shown unmodified (secondary slot) [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "DumpLiveDiagnostics",
+      "key": "Home",
+      "bindIndex": 0,
+      "label": "Dump Diagnostics",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Watcher pass: rebinding the row wrote this action. [ingame-ss] and [yexo] Home. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "VoteOption0",
+      "key": "F5",
+      "bindIndex": 0,
+      "label": "Vote Option 1",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "VoteOption1",
+      "key": "F6",
+      "bindIndex": 0,
+      "label": "Vote Option 2",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "VoteOption2",
+      "key": "F7",
+      "bindIndex": 0,
+      "label": "Vote Option 3",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "VoteOption3",
+      "key": "F8",
+      "bindIndex": 0,
+      "label": "Vote Option 4",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ReplayEventBookmark",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Add a Bookmark",
+      "section": "interface",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Watcher pass: rebinding the row (Interface > Replay Options) wrote this action. [ingame-ss] and [yexo] unbound. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "VOICE_PartyPTTAction",
+      "key": "U",
+      "bindIndex": 0,
+      "label": "Party Voice Push To Talk Key",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Watcher pass: rebinding the row wrote this action. [ingame-ss] U with no binds and no PushToTalkKey stored. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "VOICE_TeamPTTAction",
+      "key": "V",
+      "bindIndex": 0,
+      "label": "Team Voice Push To Talk Key",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Watcher pass: rebinding the row wrote this action. [ingame-ss] V with no binds stored; [yexo] V unmodified. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "VOICE_PartyClutchMuteAction",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Party Voice Clutch Mute Key",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "VOICE_TeamClutchMuteAction",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Team Voice Clutch Mute Key",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified; [loc] stores Five as a change [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default. The row showed a reset button for Five, and the user found it unbound by default."
+    },
+    {
+      "name": "Ping",
+      "key": "Z",
+      "bindIndex": 0,
+      "label": "Ping (Tap) / Ping Wheel (Hold)",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action."
+    },
+    {
+      "name": "CautionPing",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Ping: Caution",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action."
+    },
+    {
+      "name": "WatchingHerePing",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Ping: Watching Here",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "NeedSupportPing",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Ping: Need Support",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "CountdownPing",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Ping: On My Mark",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified; row mapping by meaning [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "OpenCommMenu",
+      "key": "Period",
+      "bindIndex": 0,
+      "label": "Radio Commands Menu Index",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "OpenCommTree1",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Open Combat Radio Commands Menu",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; tree number -> row order is a guess [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "OpenCommTree2",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Open Tactics Radio Command Menu",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; guess [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "OpenCommTree3",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Open Social Radio Command Menu",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; guess [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "OpenCommTree4",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Open Strategy Radio Command Menu",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; guess [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "CommWheelIndex",
+      "key": "Comma",
+      "bindIndex": 0,
+      "label": "Radio Command Wheel Index",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[yexo] 2026 row shown unmodified. Changed over time: None in [nova] 2022, stored as a change in [valoreye] 2023 [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ExpandedCombatCommWheel",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Combat/Tactics Radio Command Wheel",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; row mapping guess [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "SocialCommWheel",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Social Radio Command Wheel",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified; [loc] stores H as a change [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default. Confirmed with the row's reset button: H went to unbound."
+    },
+    {
+      "name": "StrategyTacticsCommWheel",
+      "key": "None",
+      "bindIndex": 0,
+      "label": "Strategy Radio Command Wheel",
+      "section": "communication",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; row mapping guess [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ToggleFreeCam",
+      "key": "V",
+      "bindIndex": 0,
+      "label": "Toggle Free Camera",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "TogglePlayerLoadoutVisibility",
+      "key": "Period",
+      "bindIndex": 0,
+      "label": "Toggle Player Loadout Visibility",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Unique-key pass: the Observer & Replays row Toggle Player Loadout Visibility stored this action; Period was earlier taken for the Interface row, which is ShowExtendedInfo. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ToggleMinimap",
+      "key": "Apostrophe",
+      "bindIndex": 0,
+      "label": "Toggle Minimap",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [ingame-ss] 2026-12-04: Viewing > Controls > Toggle Minimap shows Apostrophe with no stored binds. VERIFIED. [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ToggleSightLines",
+      "key": "R",
+      "bindIndex": 0,
+      "label": "Toggle Sight Lines",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "ProjectileFollow",
+      "key": "F",
+      "bindIndex": 0,
+      "label": "Follow Projectiles",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "OutlinesAll",
+      "key": "H",
+      "bindIndex": 0,
+      "label": "All Outlines",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "OutlinesFriendly",
+      "key": "J",
+      "bindIndex": 0,
+      "label": "Friendly Outlines",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "OutlinesEnemy",
+      "key": "K",
+      "bindIndex": 0,
+      "label": "Enemy Outlines",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "OutlinesNone",
+      "key": "L",
+      "bindIndex": 0,
+      "label": "No Outlines",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "ObservePlayer1",
+      "key": "One",
+      "bindIndex": 0,
+      "label": "Observe Player 1",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "ObservePlayer2",
+      "key": "Two",
+      "bindIndex": 0,
+      "label": "Observe Player 2",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "ObservePlayer3",
+      "key": "Three",
+      "bindIndex": 0,
+      "label": "Observe Player 3",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "ObservePlayer4",
+      "key": "Four",
+      "bindIndex": 0,
+      "label": "Observe Player 4",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "ObservePlayer5",
+      "key": "Five",
+      "bindIndex": 0,
+      "label": "Observe Player 5",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "ObservePlayer6",
+      "key": "Six",
+      "bindIndex": 0,
+      "label": "Observe Player 6",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "ObservePlayer7",
+      "key": "Seven",
+      "bindIndex": 0,
+      "label": "Observe Player 7",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "ObservePlayer8",
+      "key": "Eight",
+      "bindIndex": 0,
+      "label": "Observe Player 8",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "ObservePlayer9",
+      "key": "Nine",
+      "bindIndex": 0,
+      "label": "Observe Player 9",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "ObservePlayer10",
+      "key": "Zero",
+      "bindIndex": 0,
+      "label": "Observe Player 10",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; observer/tournament bind with no row in the 2026 menu [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "hiddenInMenu": true
+    },
+    {
+      "name": "ObserverMoveUp",
+      "key": "E",
+      "bindIndex": 0,
+      "label": "Fly Up (Free Cam)",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Watcher pass: rebinding the free camera Fly Up / Fly Down wrote the axis ObserverMoveUp (scale 1 / -1). [ingame-ss] E. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "axis": true,
+      "scale": 1
+    },
+    {
+      "name": "ObserverMoveUp",
+      "key": "Q",
+      "bindIndex": 0,
+      "label": "Fly Down (Free Cam)",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Watcher pass: see Fly Up (Free Cam). [ingame-ss] Q. [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default.",
+      "axis": true,
+      "scale": -1
+    },
+    {
+      "name": "ObserverCycleCinematicCams",
+      "key": "Equals",
+      "bindIndex": 0,
+      "label": "Cycle Preset Free Camera Locations",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[yexo] 2026 row shown unmodified shows Equals; name mapping is a guess ([nova] 2022: None) [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ModifyObservePlayer",
+      "key": "LeftShift",
+      "bindIndex": 0,
+      "label": "Hold to Observe Player in Free Camera",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[nova] 2022 default list; [yexo] 2026 row shown unmodified [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ObserverFollowNext",
+      "key": "RightBracket",
+      "bindIndex": 0,
+      "label": "Observe Next Player (Follow-Cam)",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[yexo] 2026 row shown unmodified ([nova] 2022: None) [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ObserverFollowPrev",
+      "key": "LeftBracket",
+      "bindIndex": 0,
+      "label": "Observe Previous Player (Follow-Cam)",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[yexo] 2026 row shown unmodified ([nova] 2022: None) [ingame 2026-12-04] Unique-key pass: every bind row got its own key; the menu showed this row with the key the cloud stored for this action. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ToggleReplayPlayback",
+      "key": "SpaceBar",
+      "bindIndex": 0,
+      "label": "Play / Pause",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Watcher pass: rebinding the row (Viewing > Controls > Replay Only) wrote this action. [ingame-ss] and [yexo] Space Bar. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ReplaySkipTimeBackward",
+      "key": "Left",
+      "bindIndex": 0,
+      "label": "Skip Back 5 Seconds",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Watcher pass: rebinding the row wrote this action. [ingame-ss] and [yexo] Left. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ReplaySkipTimeForward",
+      "key": "Right",
+      "bindIndex": 0,
+      "label": "Skip Forwards 5 Seconds",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Watcher pass: rebinding the row wrote this action. [ingame-ss] and [yexo] Right. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    },
+    {
+      "name": "ToggleReplayUI",
+      "key": "T",
+      "bindIndex": 0,
+      "label": "Toggle Replay UI",
+      "section": "observer",
+      "confidence": "high",
+      "evidence": "[ingame 2026-12-04] Watcher pass: rebinding the row wrote this action. [ingame-ss] and [yexo] T. [ingame 2026-12-05] The 13.11 menu showed this key while the cloud stored nothing for the action, so it is the default."
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+/* ---------- themes ----------
+   Roles: bg = window, panel = sidebar, surface = dialogs, raised = buttons and selected rows,
+   line = borders, ink/ink-2/ink-3 = text from strongest to faintest, signal = accent.
+   The concrete plate behind crosshairs stays the same in every theme: it's the range wall. */
+
+:root,
+[data-theme="graphite"] {
+  --scheme: dark;
+  --bg: #1c2127;
+  --panel: #232930;
+  --surface: #232930;
+  --raised: #2c333b;
+  --raised-2: #343c45;
+  --line: #3a434c;
+  --ink: #e6e9ec;
+  --ink-2: #929da8;
+  --ink-3: #67727d;
+  --signal: #f2c443;
+  --signal-hi: #f7d465;
+  --signal-ink: #241c03;
+  --signal-text: #f2c443;
+  --ok: #62c98c;
+  --warn: #f09a4a;
+  --danger: #e5675a;
+  --shadow: rgb(0 0 0 / 0.4);
+  --scrim: rgb(12 15 18 / 0.62);
+}
+
+[data-theme="amoled"] {
+  --scheme: dark;
+  --bg: #000000;
+  --panel: #000000;
+  --surface: #0a0a0a;
+  --raised: #141414;
+  --raised-2: #1e1e1e;
+  --line: #262626;
+  --ink: #f2f2f2;
+  --ink-2: #9b9b9b;
+  --ink-3: #5f5f5f;
+  --signal: #f2c443;
+  --signal-hi: #f7d465;
+  --signal-ink: #241c03;
+  --signal-text: #f2c443;
+  --ok: #5fd08f;
+  --warn: #f5a052;
+  --danger: #ef6a5c;
+  --shadow: rgb(0 0 0 / 0.7);
+  --scrim: rgb(0 0 0 / 0.78);
+}
+
+[data-theme="light"] {
+  --scheme: light;
+  --bg: #fbfcfd;
+  --panel: #eff2f5;
+  --surface: #ffffff;
+  --raised: #e8ecf0;
+  --raised-2: #dde2e8;
+  --line: #d3d9df;
+  --ink: #151a20;
+  --ink-2: #5a646f;
+  --ink-3: #8c959f;
+  --signal: #f2c443;
+  --signal-hi: #f6cf5c;
+  --signal-ink: #241c03;
+  --signal-text: #8a6500;
+  --ok: #1d8a4e;
+  --warn: #b25e0c;
+  --danger: #c43a2d;
+  --shadow: rgb(22 32 44 / 0.16);
+  --scrim: rgb(22 28 34 / 0.34);
+}
+
+[data-theme="midnight"] {
+  --scheme: dark;
+  --bg: #0d1321;
+  --panel: #121a2b;
+  --surface: #141d30;
+  --raised: #1b2539;
+  --raised-2: #222e46;
+  --line: #28344d;
+  --ink: #e3e9f5;
+  --ink-2: #8e9bb5;
+  --ink-3: #5d6a84;
+  --signal: #4cc9f0;
+  --signal-hi: #74d6f4;
+  --signal-ink: #03202b;
+  --signal-text: #6fd3f3;
+  --ok: #4fd1a1;
+  --warn: #f5a35c;
+  --danger: #f0707a;
+  --shadow: rgb(2 6 14 / 0.55);
+  --scrim: rgb(4 8 16 / 0.66);
+}
+
+[data-theme="dusk"] {
+  --scheme: dark;
+  --bg: #1a1724;
+  --panel: #211d2e;
+  --surface: #241f33;
+  --raised: #2b263b;
+  --raised-2: #342e47;
+  --line: #3b3451;
+  --ink: #ece8f4;
+  --ink-2: #a299b6;
+  --ink-3: #706887;
+  --signal: #c99bff;
+  --signal-hi: #d7b4ff;
+  --signal-ink: #22113a;
+  --signal-text: #cda3ff;
+  --ok: #6fd3a0;
+  --warn: #f2a65e;
+  --danger: #f27384;
+  --shadow: rgb(8 4 16 / 0.5);
+  --scrim: rgb(12 8 20 / 0.64);
+}
+
+[data-theme="forest"] {
+  --scheme: dark;
+  --bg: #131a16;
+  --panel: #19211c;
+  --surface: #1b241f;
+  --raised: #222c26;
+  --raised-2: #2a352e;
+  --line: #303d35;
+  --ink: #e5ede7;
+  --ink-2: #93a399;
+  --ink-3: #637268;
+  --signal: #9be15d;
+  --signal-hi: #b2ea7f;
+  --signal-ink: #142106;
+  --signal-text: #a6e46e;
+  --ok: #5fd39b;
+  --warn: #efa65a;
+  --danger: #ec6f62;
+  --shadow: rgb(2 8 4 / 0.5);
+  --scrim: rgb(6 12 8 / 0.64);
+}
+
+[data-theme="crimson"] {
+  --scheme: dark;
+  --bg: #1a1517;
+  --panel: #211b1d;
+  --surface: #241d20;
+  --raised: #2c2427;
+  --raised-2: #362c30;
+  --line: #3e3337;
+  --ink: #f0e8ea;
+  --ink-2: #ab9a9f;
+  --ink-3: #77676c;
+  --signal: #ff5867;
+  --signal-hi: #ff7783;
+  --signal-ink: #2a0306;
+  --signal-text: #ff717d;
+  --ok: #63cf95;
+  --warn: #f3a45a;
+  --danger: #ff6f61;
+  --shadow: rgb(10 2 4 / 0.5);
+  --scrim: rgb(16 6 8 / 0.64);
+}
+
+[data-theme="contrast"] {
+  --scheme: dark;
+  --bg: #000000;
+  --panel: #000000;
+  --surface: #000000;
+  --raised: #000000;
+  --raised-2: #262626;
+  --line: #d6d6d6;
+  --ink: #ffffff;
+  --ink-2: #e6e6e6;
+  --ink-3: #c4c4c4;
+  --signal: #ffe500;
+  --signal-hi: #fff066;
+  --signal-ink: #000000;
+  --signal-text: #ffe500;
+  --ok: #3dff8b;
+  --warn: #ffb02e;
+  --danger: #ff6b6b;
+  --shadow: rgb(0 0 0 / 0);
+  --scrim: rgb(0 0 0 / 0.85);
+}
+
+:root {
+  /* range concrete: the crosshair backdrop, constant across themes */
+  --concrete: #8c867b;
+  --concrete-hi: #9a948a;
+  --concrete-lo: #7d776c;
+
+  --r-s: 4px;
+  --r-m: 7px;
+  --r-l: 12px;
+
+  --fs-xs: 12px;
+  --fs-s: 13px;
+  --fs-m: 14px;
+  --fs-l: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+  --fs-3xl: 36px;
+
+  /* motion: short and decelerating; zeroed when animations are reduced */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-io: cubic-bezier(0.45, 0, 0.2, 1);
+  --t-1: 120ms;
+  --t-2: 180ms;
+  --t-3: 260ms;
+
+  --font: "Geologica Variable", "Segoe UI", system-ui, sans-serif;
+
+  font-family: var(--font);
+  font-size: var(--fs-m);
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  color: var(--ink);
+  background: var(--bg);
+  color-scheme: var(--scheme);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scripts Geologica doesn't cover: the right Windows UI font per language. */
+:root:lang(ja) {
+  --font: "Geologica Variable", "Yu Gothic UI", "Meiryo UI", sans-serif;
+}
+:root:lang(ko) {
+  --font: "Geologica Variable", "Malgun Gothic", sans-serif;
+}
+:root:lang(zh-CN) {
+  --font: "Geologica Variable", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+:root:lang(zh-TW) {
+  --font: "Geologica Variable", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif;
+}
+:root:lang(th) {
+  --font: "Geologica Variable", "Leelawadee UI", "Segoe UI", sans-serif;
+}
+:root:lang(hi) {
+  --font: "Geologica Variable", "Nirmala UI", "Segoe UI", sans-serif;
+}
+:root:lang(ar) {
+  --font: "Segoe UI", "Geologica Variable", sans-serif;
+}
+
+[data-motion="reduced"] {
+  --t-1: 0ms;
+  --t-2: 0ms;
+  --t-3: 0ms;
+}
+
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* theme and language switches cross-fade the window */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-io);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  user-select: none;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 640;
+  line-height: 1.2;
+  font-variation-settings: "SHRP" 100;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: var(--fs-2xl);
+}
+
+h2 {
+  font-size: var(--fs-xl);
+}
+
+h3 {
+  font-size: var(--fs-l);
+}
+
+p {
+  margin: 0;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+[data-theme="contrast"] :focus-visible {
+  outline-width: 3px;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--raised);
+  font-size: var(--fs-m);
+  font-weight: 520;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--t-1) var(--ease),
+    border-color var(--t-1) var(--ease),
+    color var(--t-1) var(--ease),
+    opacity var(--t-2) var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--raised-2);
+}
+
+.btn:active:not(:disabled) {
+  background: var(--raised-2);
+}
+
+/* Two labels in one cell (idle / busy): the button keeps the width of the longer one. */
+.btn.swap {
+  display: inline-grid;
+}
+
+.btn.swap > span {
+  grid-area: 1 / 1;
+  text-align: center;
+  transition: opacity var(--t-1) var(--ease);
+}
+
+.btn.swap > .off {
+  opacity: 0;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  border-color: transparent;
+  background: var(--signal);
+  color: var(--signal-ink);
+  font-weight: 620;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--signal-hi);
+}
+
+.btn.ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.btn.ghost:hover:not(:disabled) {
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.btn.danger:hover:not(:disabled) {
+  color: var(--danger);
+}
+
+.btn.small {
+  height: 30px;
+  padding: 0 10px;
+  font-size: var(--fs-s);
+}
+
+/* ---------- fields ---------- */
+
+.field {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg);
+  outline: none;
+  transition: border-color var(--t-1) var(--ease);
+}
+
+.field:focus {
+  border-color: var(--ink-2);
+}
+
+.field::placeholder {
+  color: var(--ink-3);
+}
+
+/* ---------- checkbox ---------- */
+
+.check {
+  appearance: none;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid var(--ink-3);
+  border-radius: var(--r-s);
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition:
+    background-color var(--t-1) var(--ease),
+    border-color var(--t-1) var(--ease),
+    transform var(--t-1) var(--ease);
+}
+
+.check:hover:not(:disabled, :checked, :indeterminate) {
+  border-color: var(--ink-2);
+}
+
+.check:active:not(:disabled) {
+  transform: scale(0.86);
+}
+
+.check::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid var(--signal-ink);
+  border-bottom: 2px solid var(--signal-ink);
+  opacity: 0;
+  transform: translateY(-1px) rotate(-45deg) scale(0.4);
+  transition:
+    opacity var(--t-1) var(--ease),
+    transform var(--t-2) var(--ease),
+    height var(--t-1) var(--ease),
+    border-left-width var(--t-1) var(--ease);
+}
+
+.check:checked {
+  border-color: var(--signal);
+  background: var(--signal);
+}
+
+.check:checked::after {
+  opacity: 1;
+  transform: translateY(-1px) rotate(-45deg) scale(1);
+}
+
+.check:indeterminate {
+  border-color: var(--signal);
+  background: var(--signal);
+}
+
+.check:indeterminate::after {
+  opacity: 1;
+  height: 0;
+  border-left: 0;
+  transform: none;
+}
+
+.check:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- tooltip (src/lib/tooltip.ts) ---------- */
+
+.tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  max-width: 300px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--raised-2);
+  box-shadow: 0 6px 18px var(--shadow);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--t-1) var(--ease);
+}
+
+.tip.on {
+  opacity: 1;
+}
+
+/* ---------- banners ---------- */
+
+.banner {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: var(--r-m);
+  background: color-mix(in srgb, var(--warn) 13%, transparent);
+  color: var(--warn);
+  font-size: var(--fs-s);
+}
+
+/* ---------- scrollbars ---------- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background: var(--line) padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
